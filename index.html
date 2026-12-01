@@ -652,6 +652,10 @@ const HUB = {
           desc: 'An NCLEX-RN study platform — focused question banks, explanations, and flashcards built to pass with confidence.',
           href: 'https://northspirenursingreview.vercel.app/',
           preview: true,
+          /* This page's content sits mid-screen rather than at the top, so the
+             default top-anchored crop left it stranded near the bottom of the
+             frame. Centre the crop instead. */
+          previewPosition: 'center',
           actions: [
             { icon: 'app', title: 'Open the app', href: 'https://northspirenursingreview.vercel.app/' }
           ]
@@ -804,6 +808,12 @@ const HUB = {
           }
         };
       }
+      // Snapshots are cropped to the card's 2:1 frame from the TOP by default,
+      // which is right for sites whose content starts at the top. For a page
+      // whose content sits in the middle, `previewPosition` re-aims the crop
+      // (e.g. 'center', or '50% 60%') so it isn't stranded low in the frame.
+      if (link.previewPosition) img.style.objectPosition = link.previewPosition;
+
       img.onerror = () => { shot.remove(); art.classList.remove('has-shot'); };
       shot.appendChild(img);
       art.appendChild(shot);
