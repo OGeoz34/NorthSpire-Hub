@@ -307,7 +307,7 @@ a{ color:inherit; text-decoration:none; }
   overflow:hidden;   /* hard boundary — snapshot can never escape the rounded card */
 }
 .venture-head{
-  display:flex; align-items:center; gap:16px;
+  display:flex; align-items:flex-start; gap:16px;
   padding:20px 18px 14px;
   border-radius:var(--radius) var(--radius) 0 0;
   -webkit-tap-highlight-color:transparent;
@@ -469,6 +469,11 @@ footer p + p{ margin-top:6px; }
     grid-area:head;
     padding:26px 18px 14px 24px;
   }
+  /* In the two-column desktop layout the head only spans the LEFT column,
+     so a right-aligned arrow lands stranded in the middle of the card.
+     The whole card is clickable and each venture has its own action chip,
+     so the arrow is dropped here rather than left floating in empty space. */
+  .card.venture.has-shot .venture-head .card-arrow{ display:none; }
   .card.venture.has-shot .venture-actions{
     grid-area:acts;
     padding:0 18px 26px 24px;
